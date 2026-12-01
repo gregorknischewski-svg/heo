@@ -1,0 +1,7 @@
+{
+  "name": "heo-investor-demo",
+  "private": true,
+  "scripts": {
+    "postinstall": "node prepare-greeting.js"
+  }
+}

@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     region: frankfurt
-    buildCommand: node --check HEO_Server.js && node --check start-render.js
+    buildCommand: node --check HEO_Server.js && node --check start-render.js && node prepare-greeting.js
     startCommand: node start-render.js
     healthCheckPath: /healthz
     envVars:
