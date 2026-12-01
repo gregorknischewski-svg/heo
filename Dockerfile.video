@@ -3,7 +3,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg python3 
 RUN python3 -m venv /opt/video-fetch && /opt/video-fetch/bin/pip install --no-cache-dir gdown==5.2.0
 WORKDIR /app
 ARG DRIVE_FILE_ID
-RUN test -n "$DRIVE_FILE_ID" && /opt/video-fetch/bin/gdown "$DRIVE_FILE_ID" -O /tmp/original.mov && ffmpeg -nostdin -v error -i /tmp/original.mov -map 0:v:0 -map 0:a:0? -c copy -movflags +faststart /app/enercision.mp4 && rm /tmp/original.mov && test -s /app/enercision.mp4
+RUN test -n "$DRIVE_FILE_ID" && /opt/video-fetch/bin/gdown "$DRIVE_FILE_ID" -O /tmp/original.mov && ffmpeg -nostdin -v error -i /tmp/original.mov -map 0:v:0 -map 0:a:0? -c:v copy -c:a aac -b:a 192k -af 'aresample=async=1000:first_pts=0' -movflags +faststart /app/enercision.mp4 && rm /tmp/original.mov && test -s /app/enercision.mp4
 COPY investor-video.cjs /app/investor-video.cjs
 RUN node --check /app/investor-video.cjs
 CMD ["node","/app/investor-video.cjs"]
