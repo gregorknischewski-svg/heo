@@ -5,5 +5,6 @@ WORKDIR /app
 ARG DRIVE_FILE_ID
 RUN /opt/video-fetch/bin/gdown "1MYEu1FBmhnUrDYBZXd7E8VeW9Hfsdt54" -O /app/enercision.mov && echo "53bbeff649a921fa641e712d873a34a223e4485875b13ea0403a6f4236317ef8  /app/enercision.mov" | sha256sum -c - && test -s /app/enercision.mov
 COPY investor-video.cjs /app/investor-video.cjs
+COPY logos/ /app/logos/
 RUN node --check /app/investor-video.cjs
 CMD ["node","/app/investor-video.cjs"]
